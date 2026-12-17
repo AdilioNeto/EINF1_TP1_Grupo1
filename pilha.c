@@ -8,7 +8,7 @@
 
 struct no
 {
-    int valor;
+    char valor;
     struct no *proximo;
 };
 
@@ -33,7 +33,7 @@ Pilha *criar_pilha()
     return p;
 }
 
-Pilha *empilhar(Pilha *p, int valor)
+Pilha *empilhar(Pilha *p, char valor)
 {
 
     if (!p)
@@ -79,29 +79,29 @@ void imprimir_pilha(Pilha *p)
 
     while (aux)
     {
-        printf("\n:: " COR_RESET ".------------------------------------------. " COR_PRETO_CLARO " ::");
-        printf("\n:: " COR_RESET "| " COR_AZUL "%-40d" COR_RESET " | " COR_PRETO_CLARO " ::", aux->valor);
-        printf("\n:: " COR_RESET "'------------------------------------------' " COR_PRETO_CLARO " ::");
+        printf("\n:: " COR_RESET " .-----------------------------------------. " COR_PRETO_CLARO " ::");
+        printf("\n:: " COR_RESET "| " COR_AZUL "%20s%c%20s" COR_RESET " | " COR_PRETO_CLARO "::", "", aux->valor, "");
+        printf("\n:: " COR_RESET " '-----------------------------------------' " COR_PRETO_CLARO " ::");
         aux = aux->proximo;
     }
     printf("\n:::::::::::::::::::::::::::::::::::::::::::::::::::\n");
 }
 
-int desempilhar(Pilha **p)
+char desempilhar(Pilha **p)
 {
     if (!(*p))
     {
         printf("Erro: Pilha inexistente.");
-        return -1;
+        return '\0';
     }
 
     if (!(*p)->topo)
     {
         printf("Erro: Pilha vazia.");
-        return -1;
+        return '\0';
     }
 
-    int valor = (*p)->topo->valor;
+    char valor = (*p)->topo->valor;
 
     No *aux = (*p)->topo;
     (*p)->topo = (*p)->topo->proximo;
@@ -154,15 +154,6 @@ int string_xCy_palindroma(char *string)
     }
 
     Pilha *pilha_string = criar_pilha();
-
-    /*
-        Utilizou-se a mesma pilha de números inteiros
-        por que a conversão entre números inteiros e caracteres é
-        feita de forma automática na linguagem C
-
-        Comparação: a comparação entre os caracteres
-        será feita com base nos valores inteiros correspondentes da cada caracter.
-    */
 
     for (int i = 0; string[i] != '\0'; i++)
     {

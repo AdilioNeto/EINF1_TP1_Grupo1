@@ -5,6 +5,8 @@
 
 Pilha *pilha = NULL;
 
+void inserir();
+
 int main()
 {
 
@@ -41,12 +43,7 @@ int main()
         switch (opcao)
         {
         case 1:
-            int numero;
-
-            printf(COR_PRETO_CLARO "\nDigite o número a ser empilhado: \n" COR_RESET);
-            scanf("%d", &numero);
-
-            pilha = empilhar(pilha, numero);
+            inserir();
             break;
         case 2:
             desempilhar(&pilha);
@@ -76,4 +73,16 @@ int main()
 
     printf(COR_RESET "");
     return 0;
+}
+
+void inserir()
+{
+
+    char caractere;
+
+    printf(COR_PRETO_CLARO "\nDigite o caractere a ser empilhado: \n" COR_RESET);
+    fflush(stdin);
+    scanf(" %c", &caractere);
+
+    pilha = empilhar(pilha, caractere);
 }
